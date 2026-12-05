@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sandesh Chhetri | Backend Engineer & Spring Boot Specialist.">
-    <title>Sandesh Chhetri | Backend Engineer</title>
+    <meta name="description" content="Sandesh Chhetri | IT Support, Cloud & Systems Administration | Software & Automation — Darwin, NT.">
+    <title>Sandesh Chhetri | IT Support, Cloud & Automation</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -18,140 +18,187 @@
                         ideAccent: '#58a6ff',
                         ideGreen: '#238636',
                         ideHeader: '#161b22',
+                        ideCyan: '#39c5cf',
+                        ideAmber: '#d29922',
                     },
                     fontFamily: {
                         mono: ['"Fira Code"', 'monospace'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
-    <!-- Fira Code Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        body { font-family: 'Fira Code', monospace; }
+        body { font-family: 'Inter', system-ui, sans-serif; }
+        .font-mono { font-family: 'Fira Code', monospace; }
         .typing-cursor::after {
-            content: '|';
+            content: '_';
             animation: blink 1s step-end infinite;
+            color: #58a6ff;
         }
         @keyframes blink { 50% { opacity: 0; } }
     </style>
 </head>
-<body class="bg-ideBg text-ideText min-h-screen flex flex-col">
+<body class="bg-ideBg text-ideText min-h-screen flex flex-col selection:bg-ideAccent selection:text-ideBg">
 
     <!-- Navbar -->
-    <nav class="sticky top-0 z-50 bg-ideHeader border-b border-ideBorder backdrop-blur-sm bg-opacity-90">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="sticky top-0 z-50 bg-ideHeader/90 border-b border-ideBorder backdrop-blur-md">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16">
-                <div class="flex items-center">
-                    <span class="text-ideAccent font-bold text-xl">&lt;Sandesh /&gt;</span>
-                </div>
-                <div class="hidden md:block">
-                    <div class="ml-10 flex items-baseline space-x-4">
-                        <a href="#home" class="hover:bg-ideBorder hover:text-white px-3 py-2 rounded-md text-sm font-medium">Home</a>
-                        <a href="#skills" class="hover:bg-ideBorder hover:text-white px-3 py-2 rounded-md text-sm font-medium">Skills</a>
-                        <a href="#projects" class="hover:bg-ideBorder hover:text-white px-3 py-2 rounded-md text-sm font-medium">Projects</a>
-                        <a href="#github" class="hover:bg-ideBorder hover:text-white px-3 py-2 rounded-md text-sm font-medium">GitHub</a>
-                        <a href="mailto:sandesh@example.com" class="hover:bg-ideBorder hover:text-white px-3 py-2 rounded-md text-sm font-medium">Contact</a>
-                    </div>
+                <a href="#home" class="font-mono text-ideAccent font-bold text-lg tracking-tight hover:text-white transition-colors">
+                    &lt;Sandesh /&gt;
+                </a>
+                <div class="hidden md:flex items-center space-x-1 font-mono text-sm">
+                    <a href="#skills" class="hover:bg-ideBorder hover:text-white px-3 py-2 rounded-md transition-colors">01.Skills</a>
+                    <a href="#projects" class="hover:bg-ideBorder hover:text-white px-3 py-2 rounded-md transition-colors">02.Projects</a>
+                    <a href="#credentials" class="hover:bg-ideBorder hover:text-white px-3 py-2 rounded-md transition-colors">03.Credentials</a>
+                    <a href="#github" class="hover:bg-ideBorder hover:text-white px-3 py-2 rounded-md transition-colors">04.GitHub</a>
+                    <a href="#contact" class="ml-2 border border-ideAccent text-ideAccent hover:bg-ideAccent hover:text-ideBg px-3 py-1.5 rounded-md font-medium transition-colors">Contact</a>
                 </div>
                 <!-- Mobile menu button -->
-                <div class="-mr-2 flex md:hidden">
-                    <button type="button" class="inline-flex items-center justify-center p-2 rounded-md text-ideText hover:text-white hover:bg-ideBorder focus:outline-none" aria-controls="mobile-menu" aria-expanded="false" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
-                        <span class="sr-only">Open main menu</span>
-                        <i class="fas fa-bars"></i>
-                    </button>
-                </div>
+                <button type="button" id="mobile-menu-btn" class="md:hidden inline-flex items-center justify-center p-2 rounded-md text-ideText hover:text-white hover:bg-ideBorder focus:outline-none" aria-controls="mobile-menu" aria-expanded="false">
+                    <span class="sr-only">Open main menu</span>
+                    <i class="fas fa-bars text-lg"></i>
+                </button>
             </div>
         </div>
         <!-- Mobile Menu -->
-        <div class="hidden md:hidden" id="mobile-menu">
-            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#home" class="hover:bg-ideBorder hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
-                <a href="#skills" class="hover:bg-ideBorder hover:text-white block px-3 py-2 rounded-md text-base font-medium">Skills</a>
-                <a href="#projects" class="hover:bg-ideBorder hover:text-white block px-3 py-2 rounded-md text-base font-medium">Projects</a>
-                <a href="#github" class="hover:bg-ideBorder hover:text-white block px-3 py-2 rounded-md text-base font-medium">GitHub</a>
-                <a href="mailto:sandesh@example.com" class="hover:bg-ideBorder hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+        <div class="hidden md:hidden border-t border-ideBorder bg-ideHeader" id="mobile-menu">
+            <div class="px-4 pt-2 pb-4 space-y-1 font-mono text-sm">
+                <a href="#skills" class="mobile-link hover:bg-ideBorder hover:text-white block px-3 py-2 rounded-md">01.Skills</a>
+                <a href="#projects" class="mobile-link hover:bg-ideBorder hover:text-white block px-3 py-2 rounded-md">02.Projects</a>
+                <a href="#credentials" class="mobile-link hover:bg-ideBorder hover:text-white block px-3 py-2 rounded-md">03.Credentials</a>
+                <a href="#github" class="mobile-link hover:bg-ideBorder hover:text-white block px-3 py-2 rounded-md">04.GitHub</a>
+                <a href="#contact" class="mobile-link text-ideAccent hover:bg-ideBorder block px-3 py-2 rounded-md">Contact</a>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="flex-grow flex items-center justify-center py-20 px-4">
-        <div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-            <div>
-                <p class="text-ideAccent mb-2">class Portfolio {</p>
-                <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Sandesh Chhetri</h1>
-                <h2 class="text-xl md:text-2xl text-gray-400 mb-6 typing-cursor">Backend Engineer & Spring Boot Specialist</h2>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <button id="copy-ssh" class="bg-ideHeader border border-ideBorder hover:border-gray-400 text-ideText px-4 py-2 rounded flex items-center gap-2 transition-colors">
-                        <i class="fas fa-terminal text-green-400"></i>
-                        <span>ssh sandesh@portfolio</span>
-                        <i class="far fa-copy ml-2 text-gray-500 hover:text-white"></i>
-                    </button>
-                    <a href="#projects" class="bg-ideGreen hover:bg-green-700 text-white px-6 py-2 rounded font-medium text-center transition-colors">
-                        View Work
+    <section id="home" class="flex-grow flex items-center justify-center py-16 md:py-24 px-4">
+        <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-7">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-ideHeader border border-ideBorder text-xs font-mono text-ideCyan mb-6">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                    Darwin, NT, Australia &bull; Open to IT Support &amp; Cloud Roles
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl font-bold text-white tracking-tight mb-3">
+                    Sandesh Chhetri
+                </h1>
+                <h2 class="text-lg sm:text-xl font-mono text-gray-400 mb-6 typing-cursor">
+                    IT Support &amp; Systems | Cloud &amp; Automation
+                </h2>
+
+                <!-- PowerShell Profile Card -->
+                <div class="bg-ideHeader border border-ideBorder rounded-lg overflow-hidden shadow-xl mb-8 font-mono text-xs sm:text-sm">
+                    <div class="bg-ideBg/80 px-4 py-2 border-b border-ideBorder flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                            <span class="ml-2 text-gray-500 text-xs">pwsh &mdash; Get-EngineerProfile</span>
+                        </div>
+                        <button id="copy-cmd" class="text-gray-400 hover:text-white transition-colors flex items-center gap-1.5 text-xs" title="Copy command">
+                            <i class="far fa-copy"></i>
+                            <span id="copy-label">Copy</span>
+                        </button>
+                    </div>
+                    <div class="p-4 space-y-1.5 text-gray-300 leading-relaxed">
+                        <p><span class="text-ideAccent">PS&gt;</span> Get-EngineerProfile</p>
+                        <div class="pl-3 border-l-2 border-ideBorder space-y-1 text-gray-400">
+                            <p><span class="text-ideCyan">Focus</span>       : L1/L2 Service Desk, Systems Admin, Cloud &amp; Automation</p>
+                            <p><span class="text-ideCyan">Education</span>   : MICT @ CIM Darwin (2028) | BIT @ Wentworth (2025)</p>
+                            <p><span class="text-ideCyan">Certs</span>       : ITIL 4 Foundation | ACS Associate</p>
+                            <p><span class="text-ideCyan">InProgress</span>  : Microsoft AZ-104 &amp; Cisco CCNA</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4 font-mono text-sm">
+                    <a href="#projects" class="bg-ideGreen hover:bg-green-700 text-white px-6 py-2.5 rounded-md font-medium transition-colors flex items-center gap-2">
+                        <i class="fas fa-folder-open"></i> View Labs &amp; Projects
+                    </a>
+                    <a href="https://github.com/sandesh-chhetri" target="_blank" rel="noopener noreferrer" class="bg-ideHeader border border-ideBorder hover:border-ideAccent text-ideText hover:text-white px-5 py-2.5 rounded-md transition-colors flex items-center gap-2">
+                        <i class="fab fa-github text-lg"></i> @sandesh-chhetri
                     </a>
                 </div>
-                <p class="text-ideAccent mt-2">}</p>
             </div>
-            <div class="flex justify-center">
-                <div class="relative w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-ideBorder shadow-2xl">
-                    <img src="sandy2.png" alt="Sandesh Chhetri" class="w-full h-full object-cover">
+
+            <div class="lg:col-span-5 flex justify-center">
+                <div class="relative">
+                    <div class="absolute -inset-1 bg-gradient-to-tr from-ideAccent/40 via-ideCyan/20 to-ideGreen/40 rounded-full blur-md"></div>
+                    <div class="relative w-60 h-60 sm:w-72 sm:h-72 rounded-full overflow-hidden border-4 border-ideBorder bg-ideHeader shadow-2xl">
+                        <img src="sandy2.png" alt="Sandesh Chhetri" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center font-mono text-4xl font-bold text-ideAccent">SC</div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="py-20 bg-ideHeader border-y border-ideBorder">
-        <div class="max-w-6xl mx-auto px-4">
-            <div class="flex items-center gap-4 mb-10">
-                <span class="text-ideAccent text-xl font-bold">01.</span>
-                <h2 class="text-3xl font-bold text-white">Technical Architecture</h2>
+    <section id="skills" class="py-20 bg-ideHeader border-y border-ideBorder px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-12">
+                <span class="font-mono text-ideAccent text-xl font-bold">01.</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Core Capabilities</h2>
                 <div class="h-px bg-ideBorder flex-grow"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <!-- Backend -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- IT Support & Systems -->
                 <div class="bg-ideBg p-6 rounded-lg border border-ideBorder hover:border-ideAccent transition-colors group">
-                    <div class="text-ideAccent text-3xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                        <i class="fas fa-server"></i>
+                    <div class="text-ideAccent text-2xl mb-4 flex items-center justify-between">
+                        <i class="fas fa-headset"></i>
+                        <span class="font-mono text-xs text-gray-500">ITSM &amp; OPS</span>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Backend Core</h3>
-                    <ul class="space-y-2 text-gray-400">
-                        <li class="flex items-center gap-2"><i class="fab fa-java text-orange-500"></i> Java</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-leaf text-green-500"></i> Spring Boot</li>
-                        <li class="flex items-center gap-2"><i class="fab fa-php text-purple-400"></i> PHP</li>
+                    <h3 class="text-lg font-bold text-white mb-4">IT Support &amp; Systems</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="flex items-center gap-2.5"><i class="fab fa-jira text-blue-400 w-4"></i> Jira Service Management (ITSM)</li>
+                        <li class="flex items-center gap-2.5"><i class="fab fa-windows text-sky-400 w-4"></i> Windows 10/11 &amp; Microsoft 365</li>
+                        <li class="flex items-center gap-2.5"><i class="fas fa-users-cog text-cyan-400 w-4"></i> Active Directory &amp; Entra ID (Lab)</li>
+                        <li class="flex items-center gap-2.5"><i class="fas fa-terminal text-indigo-400 w-4"></i> PowerShell Diagnostics</li>
+                        <li class="flex items-center gap-2.5"><i class="fas fa-clipboard-check text-green-400 w-4"></i> ITIL 4 Service Desk Workflows</li>
                     </ul>
                 </div>
 
-                <!-- Data -->
+                <!-- Cloud & Networking -->
                 <div class="bg-ideBg p-6 rounded-lg border border-ideBorder hover:border-ideAccent transition-colors group">
-                    <div class="text-ideAccent text-3xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                        <i class="fas fa-database"></i>
+                    <div class="text-ideCyan text-2xl mb-4 flex items-center justify-between">
+                        <i class="fas fa-network-wired"></i>
+                        <span class="font-mono text-xs text-gray-500">INFRA</span>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Data & Architecture</h3>
-                    <ul class="space-y-2 text-gray-400">
-                        <li class="flex items-center gap-2"><i class="fas fa-database text-blue-400"></i> MySQL</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-sitemap text-yellow-400"></i> MVC Architecture</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-project-diagram text-red-400"></i> Database Design</li>
+                    <h3 class="text-lg font-bold text-white mb-4">Cloud &amp; Networking</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="flex items-center gap-2.5"><i class="fas fa-cloud text-blue-500 w-4"></i> Microsoft Azure (AZ-104 Track)</li>
+                        <li class="flex items-center gap-2.5"><i class="fas fa-ethernet text-teal-400 w-4"></i> TCP/IP, DNS, DHCP &amp; VPN Triage</li>
+                        <li class="flex items-center gap-2.5"><i class="fas fa-project-diagram text-amber-400 w-4"></i> Cisco Packet Tracer (CCNA Track)</li>
+                        <li class="flex items-center gap-2.5"><i class="fab fa-linux text-yellow-400 w-4"></i> Linux CLI (WSL)</li>
+                        <li class="flex items-center gap-2.5"><i class="fas fa-server text-purple-400 w-4"></i> Supabase, Render &amp; CI/CD</li>
                     </ul>
                 </div>
 
-                <!-- Tools -->
+                <!-- Software & Automation -->
                 <div class="bg-ideBg p-6 rounded-lg border border-ideBorder hover:border-ideAccent transition-colors group">
-                    <div class="text-ideAccent text-3xl mb-4 group-hover:scale-110 transition-transform duration-300">
-                        <i class="fas fa-tools"></i>
+                    <div class="text-green-400 text-2xl mb-4 flex items-center justify-between">
+                        <i class="fas fa-code"></i>
+                        <span class="font-mono text-xs text-gray-500">DEV &amp; AUTO</span>
                     </div>
-                    <h3 class="text-xl font-bold text-white mb-4">Dev Tools</h3>
-                    <ul class="space-y-2 text-gray-400">
-                        <li class="flex items-center gap-2"><i class="fab fa-git-alt text-orange-600"></i> Git & GitHub</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-server text-indigo-400"></i> WAMP</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-sync text-cyan-400"></i> Agile Methodology</li>
-                        <li class="flex items-center gap-2"><i class="fas fa-code text-blue-500"></i> IntelliJ IDEA</li>
+                    <h3 class="text-lg font-bold text-white mb-4">Software &amp; Automation</h3>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="flex items-center gap-2.5"><i class="fab fa-python text-yellow-400 w-4"></i> Python &amp; GitHub Actions</li>
+                        <li class="flex items-center gap-2.5"><i class="fab fa-java text-orange-500 w-4"></i> Java 21 &amp; Spring Boot</li>
+                        <li class="flex items-center gap-2.5"><i class="fab fa-react text-cyan-400 w-4"></i> React, Vite &amp; Tailwind CSS</li>
+                        <li class="flex items-center gap-2.5"><i class="fas fa-database text-blue-400 w-4"></i> MySQL &amp; PostgreSQL</li>
+                        <li class="flex items-center gap-2.5"><i class="fab fa-git-alt text-orange-600 w-4"></i> Git, REST APIs &amp; Agile</li>
                     </ul>
                 </div>
             </div>
@@ -161,67 +208,255 @@
     <!-- Projects Section -->
     <section id="projects" class="py-20 px-4">
         <div class="max-w-6xl mx-auto">
-            <div class="flex items-center gap-4 mb-10">
-                <span class="text-ideAccent text-xl font-bold">02.</span>
-                <h2 class="text-3xl font-bold text-white">Engineered Solutions</h2>
+            <div class="flex items-center gap-4 mb-12">
+                <span class="font-mono text-ideAccent text-xl font-bold">02.</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Featured Labs &amp; Projects</h2>
                 <div class="h-px bg-ideBorder flex-grow"></div>
             </div>
 
-            <!-- Project 1 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16 items-center">
-                <div class="order-2 lg:order-1 bg-ideHeader p-6 rounded-lg border border-ideBorder relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <i class="fas fa-brain text-9xl"></i>
-                    </div>
-                    <div class="relative z-10">
-                        <h3 class="text-ideAccent font-bold mb-2">Featured Project</h3>
-                        <h4 class="text-2xl font-bold text-white mb-4">Writegy</h4>
-                        <div class="bg-ideBg p-4 rounded mb-4 text-gray-300 shadow-inner">
-                            <p>An AI-powered writing assistant emphasizing <strong>API Architecture</strong> and <strong>Real-time Processing</strong>. Integrates Spring Boot with NLP models to provide instant feedback and content generation. Built on a robust <strong>MVC Architecture</strong>.</p>
-                        </div>
-                        <ul class="flex flex-wrap gap-4 text-sm font-mono text-gray-400 mb-6">
-                            <li>Spring Boot</li>
-                            <li>NLP</li>
-                            <li>REST API</li>
-                            <li>Real-time</li>
+            <div class="space-y-12">
+                <!-- Project 1: IT Support Homelab -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-ideHeader p-6 sm:p-8 rounded-xl border border-ideBorder hover:border-ideAccent/60 transition-colors">
+                    <div class="lg:col-span-7">
+                        <span class="font-mono text-xs text-ideAccent uppercase tracking-wider">Flagship Lab &bull; ITSM &amp; Systems</span>
+                        <h3 class="text-2xl font-bold text-white mt-1 mb-3">IT Support &amp; Systems Homelab</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-5">
+                            End-to-end service desk and infrastructure lab documenting real-world L1/L2 troubleshooting workflows. Covers Jira Service Management ticketing (<code class="font-mono text-ideCyan text-xs">ITSD-1</code> to <code class="font-mono text-ideCyan text-xs">ITSD-5</code>), Windows 10/11 &amp; TCP/IP diagnostics, Active Directory / Entra ID administration, PowerShell automation, and Microsoft Azure lab exercises.
+                        </p>
+                        <ul class="flex flex-wrap gap-2 text-xs font-mono text-gray-300 mb-6">
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Jira Service Management</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Active Directory</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Entra ID</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">PowerShell</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Azure</li>
                         </ul>
-                        <div class="flex gap-4">
-                            <a href="#" class="text-white hover:text-ideAccent"><i class="fab fa-github text-xl"></i></a>
-                            <a href="#" class="text-white hover:text-ideAccent"><i class="fas fa-external-link-alt text-xl"></i></a>
+                        <div class="flex gap-4 font-mono text-sm">
+                            <a href="https://github.com/sandesh-chhetri/it-support-homelab" target="_blank" rel="noopener noreferrer" class="text-white hover:text-ideAccent flex items-center gap-2 transition-colors">
+                                <i class="fab fa-github text-lg"></i> View Repository
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Native Ticket Queue Preview -->
+                    <div class="lg:col-span-5 bg-ideBg rounded-lg border border-ideBorder p-4 font-mono text-xs">
+                        <div class="flex items-center justify-between text-gray-500 pb-2 mb-3 border-b border-ideBorder">
+                            <span>JIRA QUEUE // ITSD</span>
+                            <span class="text-green-400">5 TICKETS LOGGED</span>
+                        </div>
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="truncate"><span class="text-ideAccent">ITSD-1</span> M365 Account Lockout</span>
+                                <span class="px-1.5 py-0.5 rounded bg-green-900/40 text-green-400 shrink-0">Resolved</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="truncate"><span class="text-ideAccent">ITSD-2</span> Wi-Fi APIPA / DHCP Drop</span>
+                                <span class="px-1.5 py-0.5 rounded bg-green-900/40 text-green-400 shrink-0">Resolved</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="truncate"><span class="text-ideAccent">ITSD-3</span> Outlook Disconnected State</span>
+                                <span class="px-1.5 py-0.5 rounded bg-green-900/40 text-green-400 shrink-0">Resolved</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="truncate"><span class="text-ideAccent">ITSD-4</span> Remote VPN Tunnel Drop</span>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-900/40 text-amber-400 shrink-0">Escalated L2</span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="truncate"><span class="text-ideAccent">ITSD-5</span> Shared Mailbox &amp; Teams</span>
+                                <span class="px-1.5 py-0.5 rounded bg-green-900/40 text-green-400 shrink-0">Resolved</span>
+                            </div>
                         </div>
                     </div>
                 </div>
-                <!-- Placeholder for project image or graphic -->
-                <div class="order-1 lg:order-2 flex justify-center items-center bg-ideHeader h-64 rounded-lg border border-ideBorder">
-                    <span class="text-gray-500 font-mono text-sm"> &lt;API Architecture Diagram /&gt; </span>
+
+                <!-- Project 2: Job-Hunter-AU -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-ideHeader p-6 sm:p-8 rounded-xl border border-ideBorder hover:border-ideAccent/60 transition-colors">
+                    <!-- Pipeline Visual -->
+                    <div class="lg:col-span-5 order-2 lg:order-1 bg-ideBg rounded-lg border border-ideBorder p-4 font-mono text-xs">
+                        <div class="flex items-center justify-between text-gray-500 pb-2 mb-3 border-b border-ideBorder">
+                            <span>AUTOMATION PIPELINE</span>
+                            <span class="text-ideCyan">CRON SCHEDULED</span>
+                        </div>
+                        <div class="space-y-3 text-gray-300">
+                            <div class="p-2.5 rounded bg-ideHeader border border-ideBorder flex items-center gap-3">
+                                <i class="fas fa-clock text-ideAccent"></i>
+                                <div>
+                                    <p class="text-white font-semibold">GitHub Actions Trigger</p>
+                                    <p class="text-gray-500 text-[11px]">Automated serverless schedule</p>
+                                </div>
+                            </div>
+                            <div class="text-center text-gray-600"><i class="fas fa-arrow-down"></i></div>
+                            <div class="p-2.5 rounded bg-ideHeader border border-ideBorder flex items-center gap-3">
+                                <i class="fab fa-python text-yellow-400"></i>
+                                <div>
+                                    <p class="text-white font-semibold">Python Scraper &amp; Filter</p>
+                                    <p class="text-gray-500 text-[11px]">Deduplicates Darwin IT &amp; casual roles</p>
+                                </div>
+                            </div>
+                            <div class="text-center text-gray-600"><i class="fas fa-arrow-down"></i></div>
+                            <div class="p-2.5 rounded bg-ideHeader border border-ideBorder flex items-center gap-3">
+                                <i class="fab fa-telegram text-sky-400"></i>
+                                <div>
+                                    <p class="text-white font-semibold">Telegram Bot API</p>
+                                    <p class="text-gray-500 text-[11px]">Instant formatted job alerts</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 order-1 lg:order-2">
+                        <span class="font-mono text-xs text-ideCyan uppercase tracking-wider">Automation &bull; Python &amp; CI/CD</span>
+                        <h3 class="text-2xl font-bold text-white mt-1 mb-3">Job-Hunter-AU</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-5">
+                            Serverless Python job-scraping and filtering pipeline powered by scheduled GitHub Actions. Continuously monitors target job boards for IT and local roles in Darwin, deduplicates listings, and dispatches instant notifications via the Telegram Bot API.
+                        </p>
+                        <ul class="flex flex-wrap gap-2 text-xs font-mono text-gray-300 mb-6">
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Python</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">GitHub Actions</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Telegram Bot API</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Web Scraping</li>
+                        </ul>
+                        <div class="flex gap-4 font-mono text-sm">
+                            <a href="https://github.com/sandesh-chhetri/Job-Hunter-AU" target="_blank" rel="noopener noreferrer" class="text-white hover:text-ideAccent flex items-center gap-2 transition-colors">
+                                <i class="fab fa-github text-lg"></i> View Repository
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3: Writegy -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-ideHeader p-6 sm:p-8 rounded-xl border border-ideBorder hover:border-ideAccent/60 transition-colors">
+                    <div class="lg:col-span-7">
+                        <span class="font-mono text-xs text-green-400 uppercase tracking-wider">Full-Stack Web App &bull; Live Production</span>
+                        <h3 class="text-2xl font-bold text-white mt-1 mb-3">Writegy</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-5">
+                            Full-stack AI grammar assistant and infinite-canvas note-taking workspace with Apple Pencil support. Combines a React 18 &amp; <code class="font-mono text-ideCyan text-xs">tldraw</code> frontend with a Java 21 / Spring Boot 3.4 REST API, backed by Supabase and deployed on Render.
+                        </p>
+                        <ul class="flex flex-wrap gap-2 text-xs font-mono text-gray-300 mb-6">
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Java 21 &amp; Spring Boot 3.4</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">React 18 &amp; Vite</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Tailwind CSS</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">tldraw</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Supabase &amp; Render</li>
+                        </ul>
+                        <div class="flex flex-wrap gap-5 font-mono text-sm">
+                            <a href="https://writegy.onrender.com" target="_blank" rel="noopener noreferrer" class="text-ideAccent hover:text-white flex items-center gap-2 transition-colors">
+                                <i class="fas fa-external-link-alt"></i> Live App
+                            </a>
+                            <a href="https://github.com/sandesh-chhetri" target="_blank" rel="noopener noreferrer" class="text-white hover:text-ideAccent flex items-center gap-2 transition-colors">
+                                <i class="fab fa-github text-lg"></i> Source Code
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Architecture Summary -->
+                    <div class="lg:col-span-5 bg-ideBg rounded-lg border border-ideBorder p-4 font-mono text-xs space-y-2.5">
+                        <div class="flex items-center justify-between text-gray-500 pb-2 border-b border-ideBorder">
+                            <span>SYSTEM ARCHITECTURE</span>
+                            <span class="text-green-400">HTTPS // LIVE</span>
+                        </div>
+                        <div class="p-2.5 rounded bg-ideHeader border border-ideBorder">
+                            <span class="text-ideCyan">Client:</span> React 18 + Vite + tldraw Canvas
+                        </div>
+                        <div class="p-2.5 rounded bg-ideHeader border border-ideBorder">
+                            <span class="text-orange-400">API:</span> Java 21 / Spring Boot 3.4 REST
+                        </div>
+                        <div class="p-2.5 rounded bg-ideHeader border border-ideBorder">
+                            <span class="text-green-400">Data &amp; Host:</span> Supabase Auth/DB + Render
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Projects Row -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                    <div class="bg-ideHeader p-6 rounded-xl border border-ideBorder hover:border-ideAccent/60 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <i class="fas fa-microphone-alt text-ideAccent text-xl"></i>
+                                <span class="font-mono text-xs text-gray-500">Mobile Capstone</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-white mb-2">SpeakUp</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                                Cross-platform public-speaking practice mobile app built with React Native (Expo), featuring Firebase Authentication and local persistence with AsyncStorage.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs text-gray-400">
+                            <span>React Native (Expo)</span> &bull; <span>Firebase Auth</span> &bull; <span>AsyncStorage</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-ideHeader p-6 rounded-xl border border-ideBorder hover:border-ideAccent/60 transition-colors flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <i class="fas fa-book-open text-ideCyan text-xl"></i>
+                                <span class="font-mono text-xs text-gray-500">University Team Project</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-white mb-2">BookExchangeCentral</h4>
+                            <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                                Full-stack campus textbook exchange platform featuring relational MySQL database design, role-based access control, and internal user messaging.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono text-xs text-gray-400">
+                            <span>PHP</span> &bull; <span>MySQL</span> &bull; <span>JavaScript</span> &bull; <span>HTML/CSS</span>
+                        </div>
+                    </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Project 2 -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-                 <!-- Placeholder for project image or graphic -->
-                 <div class="flex justify-center items-center bg-ideHeader h-64 rounded-lg border border-ideBorder">
-                    <span class="text-gray-500 font-mono text-sm"> &lt;ER Diagram /&gt; </span>
-                </div>
-                <div class="bg-ideHeader p-6 rounded-lg border border-ideBorder relative overflow-hidden group">
-                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
-                        <i class="fas fa-book text-9xl"></i>
-                    </div>
-                    <div class="relative z-10">
-                        <h3 class="text-ideAccent font-bold mb-2">Featured Project</h3>
-                        <h4 class="text-2xl font-bold text-white mb-4">BookExchangeCentral</h4>
-                        <div class="bg-ideBg p-4 rounded mb-4 text-gray-300 shadow-inner">
-                            <p>A textbook trading platform focusing on efficient <strong>MySQL Database Design</strong> and complex <strong>Admin Logic</strong>. Handles secure user authentication, role-based access control, and an internal messaging system.</p>
+    <!-- Education & Certifications Section -->
+    <section id="credentials" class="py-20 bg-ideHeader border-y border-ideBorder px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-12">
+                <span class="font-mono text-ideAccent text-xl font-bold">03.</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Education &amp; Certifications</h2>
+                <div class="h-px bg-ideBorder flex-grow"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Education -->
+                <div class="space-y-4">
+                    <h3 class="font-mono text-sm text-ideAccent uppercase tracking-wider mb-2">Education</h3>
+                    <div class="bg-ideBg p-5 rounded-lg border border-ideBorder">
+                        <div class="flex justify-between items-start gap-2">
+                            <h4 class="text-white font-bold">Master of Information &amp; Communications Technology (MICT)</h4>
+                            <span class="font-mono text-xs text-ideCyan shrink-0">Expected 2028</span>
                         </div>
-                        <ul class="flex flex-wrap gap-4 text-sm font-mono text-gray-400 mb-6">
-                            <li>Java</li>
-                            <li>MySQL</li>
-                            <li>Auth</li>
-                            <li>System Design</li>
-                        </ul>
-                        <div class="flex gap-4">
-                            <a href="#" class="text-white hover:text-ideAccent"><i class="fab fa-github text-xl"></i></a>
-                            <a href="#" class="text-white hover:text-ideAccent"><i class="fas fa-external-link-alt text-xl"></i></a>
+                        <p class="text-gray-400 text-sm mt-1">Canterbury Institute of Management &mdash; Darwin, NT</p>
+                    </div>
+                    <div class="bg-ideBg p-5 rounded-lg border border-ideBorder">
+                        <div class="flex justify-between items-start gap-2">
+                            <h4 class="text-white font-bold">Bachelor of Information Technology</h4>
+                            <span class="font-mono text-xs text-gray-400 shrink-0">Completed Oct 2025</span>
+                        </div>
+                        <p class="text-gray-400 text-sm mt-1">Wentworth Institute of Higher Education &mdash; Sydney, NSW</p>
+                        <p class="text-gray-500 text-xs mt-2">Networking, Cloud Computing, Cybersecurity, Database Design &amp; Software Engineering</p>
+                    </div>
+                </div>
+
+                <!-- Certifications & Memberships -->
+                <div class="space-y-4">
+                    <h3 class="font-mono text-sm text-ideAccent uppercase tracking-wider mb-2">Certifications &amp; Memberships</h3>
+                    <div class="bg-ideBg p-5 rounded-lg border border-ideBorder space-y-4">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">ITIL 4 Foundation</h4>
+                                <p class="text-gray-400 text-xs">IT Service Management &amp; Support Practices</p>
+                            </div>
+                            <span class="font-mono text-xs px-2 py-0.5 rounded bg-green-900/40 text-green-400 shrink-0">Active</span>
+                        </div>
+                        <div class="h-px bg-ideBorder"></div>
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Associate Member &mdash; Australian Computer Society (ACS)</h4>
+                                <p class="text-gray-400 text-xs">Professional ICT Body</p>
+                            </div>
+                            <span class="font-mono text-xs px-2 py-0.5 rounded bg-green-900/40 text-green-400 shrink-0">Active</span>
+                        </div>
+                        <div class="h-px bg-ideBorder"></div>
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <h4 class="text-white font-semibold text-sm">Microsoft Azure Administrator (AZ-104) &amp; Cisco CCNA</h4>
+                                <p class="text-gray-400 text-xs">Cloud Infrastructure &amp; Enterprise Networking</p>
+                            </div>
+                            <span class="font-mono text-xs px-2 py-0.5 rounded bg-blue-900/40 text-ideAccent shrink-0">In Progress</span>
                         </div>
                     </div>
                 </div>
@@ -230,49 +465,147 @@
     </section>
 
     <!-- GitHub Section -->
-    <section id="github" class="py-20 bg-ideHeader border-t border-ideBorder">
-        <div class="max-w-6xl mx-auto px-4">
+    <section id="github" class="py-20 px-4">
+        <div class="max-w-6xl mx-auto">
             <div class="flex items-center gap-4 mb-10">
-                <span class="text-ideAccent text-xl font-bold">03.</span>
-                <h2 class="text-3xl font-bold text-white">Open Source Contribution</h2>
+                <span class="font-mono text-ideAccent text-xl font-bold">04.</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Recent GitHub Repositories</h2>
                 <div class="h-px bg-ideBorder flex-grow"></div>
             </div>
 
-            <div class="flex flex-col items-center gap-8">
-                <!-- GitHub Stats -->
-                <div class="w-full max-w-2xl transform hover:scale-105 transition-transform duration-300">
-                    <img src="https://github-readme-stats.vercel.app/api?username=sandeshchhetri985016&show_icons=true&theme=dark&hide_border=true&bg_color=0d1117&text_color=c9d1d9&icon_color=58a6ff"
-                         alt="Sandesh's GitHub Stats"
-                         class="w-full rounded-lg border border-ideBorder shadow-lg">
-                </div>
+            <!-- Live Repos Grid -->
+            <div id="repos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="animate-pulse bg-ideHeader p-6 rounded-lg border border-ideBorder h-40"></div>
+                <div class="animate-pulse bg-ideHeader p-6 rounded-lg border border-ideBorder h-40"></div>
+                <div class="animate-pulse bg-ideHeader p-6 rounded-lg border border-ideBorder h-40"></div>
+            </div>
 
-                <!-- Repos Grid -->
-                <div id="repos-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full mt-8">
-                    <!-- Repos will be injected here by JS -->
-                    <div class="animate-pulse flex space-x-4 bg-ideBg p-6 rounded-lg border border-ideBorder">
-                        <div class="flex-1 space-y-4 py-1">
-                            <div class="h-4 bg-gray-700 rounded w-3/4"></div>
-                            <div class="space-y-2">
-                                <div class="h-4 bg-gray-700 rounded"></div>
-                                <div class="h-4 bg-gray-700 rounded w-5/6"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="https://github.com/sandeshchhetri985016" target="_blank" class="mt-8 border border-ideAccent text-ideAccent hover:bg-ideAccent hover:text-white px-8 py-3 rounded font-mono transition-colors">
-                    View More on GitHub
+            <div class="text-center mt-10">
+                <a href="https://github.com/sandesh-chhetri" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 border border-ideAccent text-ideAccent hover:bg-ideAccent hover:text-ideBg px-6 py-2.5 rounded-md font-mono text-sm transition-colors">
+                    <i class="fab fa-github"></i> Explore Full Profile on GitHub
                 </a>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="py-8 text-center text-gray-500 text-sm border-t border-ideBorder bg-ideBg">
-        <p>Designed & Built by Sandesh Chhetri</p>
-        <p class="mt-2 font-mono">System.exit(0);</p>
+    <!-- Contact / Footer -->
+    <footer id="contact" class="py-12 bg-ideHeader border-t border-ideBorder px-4 text-center">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-2xl font-bold text-white mb-3">Get In Touch</h2>
+            <p class="text-gray-400 text-sm mb-6">
+                Based in Darwin, NT and open to L1/L2 IT Support, Service Desk, Systems Administration, and Junior Cloud opportunities.
+            </p>
+            <div class="flex justify-center flex-wrap gap-4 mb-8 font-mono text-sm">
+                <a href="mailto:myakurichhetri@gmail.com" class="bg-ideBg border border-ideBorder hover:border-ideAccent text-white px-4 py-2 rounded-md flex items-center gap-2 transition-colors">
+                    <i class="fas fa-envelope text-ideAccent"></i> Email Me
+                </a>
+                <a href="https://github.com/sandesh-chhetri" target="_blank" rel="noopener noreferrer" class="bg-ideBg border border-ideBorder hover:border-ideAccent text-white px-4 py-2 rounded-md flex items-center gap-2 transition-colors">
+                    <i class="fab fa-github text-ideAccent"></i> GitHub
+                </a>
+                <!-- Update with your LinkedIn URL -->
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="bg-ideBg border border-ideBorder hover:border-ideAccent text-white px-4 py-2 rounded-md flex items-center gap-2 transition-colors">
+                    <i class="fab fa-linkedin text-ideAccent"></i> LinkedIn
+                </a>
+            </div>
+            <p class="text-gray-500 text-xs font-mono">
+                Designed &amp; Built by Sandesh Chhetri &bull; Darwin, NT
+            </p>
+        </div>
     </footer>
 
-    <script src="Sandesh.js"></script>
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Copy command button
+        const copyBtn = document.getElementById('copy-cmd');
+        const copyLabel = document.getElementById('copy-label');
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText('Get-EngineerProfile').then(() => {
+                copyLabel.textContent = 'Copied!';
+                setTimeout(() => { copyLabel.textContent = 'Copy'; }, 2000);
+            });
+        });
+
+        // Load latest repositories from GitHub API
+        const GITHUB_USER = 'sandesh-chhetri';
+        const langColors = {
+            Python: '#3572A5',
+            Java: '#b07219',
+            JavaScript: '#f1e05a',
+            TypeScript: '#3178c6',
+            HTML: '#e34c26',
+            CSS: '#563d7c',
+            PowerShell: '#012456',
+            PHP: '#4F5D95',
+            Shell: '#89e051'
+        };
+
+        async function loadGitHubRepos() {
+            const grid = document.getElementById('repos-grid');
+            try {
+                const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=12`);
+                if (!res.ok) throw new Error('GitHub API unavailable');
+                const repos = await res.json();
+
+                const filtered = repos
+                    .filter(r => !r.fork && r.name.toLowerCase() !== GITHUB_USER.toLowerCase())
+                    .slice(0, 6);
+
+                if (filtered.length === 0) throw new Error('No public repos found');
+
+                grid.innerHTML = filtered.map(repo => {
+                    const color = langColors[repo.language] || '#58a6ff';
+                    const desc = repo.description
+                        ? repo.description.replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                        : 'Documentation, lab configs, or source code repository.';
+                    return `
+                        <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer"
+                           class="bg-ideHeader p-6 rounded-lg border border-ideBorder hover:border-ideAccent transition-all flex flex-col justify-between group">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <i class="far fa-folder text-ideAccent text-lg"></i>
+                                    <i class="fas fa-arrow-up-right-from-square text-xs text-gray-500 group-hover:text-ideAccent transition-colors"></i>
+                                </div>
+                                <h3 class="font-mono text-white font-semibold mb-2 group-hover:text-ideAccent transition-colors truncate">
+                                    ${repo.name}
+                                </h3>
+                                <p class="text-gray-400 text-sm line-clamp-3 mb-4">${desc}</p>
+                            </div>
+                            <div class="flex items-center justify-between text-xs font-mono text-gray-500 pt-3 border-t border-ideBorder/60">
+                                <span class="flex items-center gap-1.5">
+                                    ${repo.language ? `<span class="w-2.5 h-2.5 rounded-full" style="background:${color}"></span>${repo.language}` : 'Docs / Config'}
+                                </span>
+                                <span class="flex items-center gap-3">
+                                    <span><i class="far fa-star"></i> ${repo.stargazers_count}</span>
+                                    <span><i class="fas fa-code-branch"></i> ${repo.forks_count}</span>
+                                </span>
+                            </div>
+                        </a>
+                    `;
+                }).join('');
+            } catch (err) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-ideHeader p-6 rounded-lg border border-ideBorder text-center font-mono text-sm text-gray-400">
+                        Live repository feed is temporarily rate-limited. View all repositories directly on
+                        <a href="https://github.com/${GITHUB_USER}" target="_blank" rel="noopener noreferrer" class="text-ideAccent underline">github.com/${GITHUB_USER}</a>.
+                    </div>
+                `;
+            }
+        }
+
+        loadGitHubRepos();
+    </script>
 </body>
 </html>
