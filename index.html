@@ -167,6 +167,8 @@
                         <li class="flex items-center gap-2.5"><i class="fas fa-users-cog text-cyan-400 w-4"></i> Active Directory &amp; Entra ID (Lab)</li>
                         <li class="flex items-center gap-2.5"><i class="fas fa-terminal text-indigo-400 w-4"></i> PowerShell Diagnostics</li>
                         <li class="flex items-center gap-2.5"><i class="fas fa-clipboard-check text-green-400 w-4"></i> ITIL-Aligned Service Desk Workflows</li>
+                        <li class="flex items-center gap-2.5"><i class="fas fa-server text-purple-400 w-4"></i> Windows Server 2025 (AD DS, DNS &amp; GPO)</li>
+                        <li class="flex items-center gap-2.5"><i class="fas fa-robot text-emerald-400 w-4"></i> PowerShell Automation &amp; CSV Reporting</li>
                     </ul>
                 </div>
 
@@ -229,10 +231,16 @@
                             <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Entra ID</li>
                             <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">PowerShell</li>
                             <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Azure</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Windows Server 2025</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">Group Policy (GPO)</li>
+                            <li class="bg-ideBg border border-ideBorder px-2.5 py-1 rounded">VirtualBox</li>
                         </ul>
                         <div class="flex gap-4 font-mono text-sm">
                             <a href="https://github.com/sandesh-chhetri/it-support-homelab" target="_blank" rel="noopener noreferrer" class="text-white hover:text-ideAccent flex items-center gap-2 transition-colors">
                                 <i class="fab fa-github text-lg"></i> View Repository
+                            </a>
+                            <a href="https://github.com/sandesh-chhetri/it-support-homelab/tree/main/labs/phase4-powershell-automation/scripts" target="_blank" rel="noopener noreferrer" class="text-ideCyan hover:text-white flex items-center gap-2 transition-colors">
+                                <i class="fas fa-terminal"></i> PowerShell Scripts
                             </a>
                         </div>
                     </div>
@@ -241,6 +249,30 @@
                         <div class="flex items-center justify-between text-gray-500 pb-2 mb-3 border-b border-ideBorder">
                             <span>JIRA QUEUE // ITSD</span>
                             <span class="text-green-400">5 TICKETS LOGGED</span>
+                        </div>
+                        <div class="bg-ideBg rounded-lg border border-ideBorder p-4 font-mono text-xs mt-4">
+                            <div class="flex items-center justify-between text-gray-500 pb-2 mb-3 border-b border-ideBorder">
+                                <span>LAB // DC01.CORP.LEVEL</span>
+                                <span class="text-green-400">PHASES 3–4 DONE</span>
+                            </div>
+                            <div class="space-y-2 text-gray-300">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="truncate"><i class="fas fa-check text-green-400 mr-1.5"></i>AD DS, DNS &amp; Lockout GPO</span>
+                                    <span class="text-gray-500 shrink-0">10m / 3 tries</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="truncate"><i class="fas fa-check text-green-400 mr-1.5"></i>New-ADUsersFromCSV.ps1</span>
+                                    <span class="text-ideCyan shrink-0">Onboarding</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="truncate"><i class="fas fa-check text-green-400 mr-1.5"></i>Get-ADHealthReport.ps1</span>
+                                    <span class="text-ideCyan shrink-0">CSV Audit</span>
+                                </div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="truncate"><i class="fas fa-check text-green-400 mr-1.5"></i>Get-SystemHealth.ps1</span>
+                                    <span class="text-ideCyan shrink-0">L1 Triage</span>
+                                </div>
+                            </div>
                         </div>
                         <div class="space-y-2.5">
                             <div class="flex items-center justify-between gap-2">
